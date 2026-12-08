@@ -1,0 +1,1203 @@
+{
+  "project": "LRSCP",
+  "dataset": {
+    "source": "CAS Loss Reserving Database (Meyers and Shi, 2011): NAIC Schedule P, accident years 1988-1997",
+    "records": 77900,
+    "triangles": 374,
+    "triangles_by_line": {
+      "ppauto": 89,
+      "comauto": 86,
+      "wkcomp": 58,
+      "othliab": 112,
+      "medmal": 13,
+      "prodliab": 16
+    },
+    "exclusions": [
+      {
+        "line": "othliab",
+        "reason": "zero or negative net premium",
+        "companies": 83
+      },
+      {
+        "line": "wkcomp",
+        "reason": "zero or negative net premium",
+        "companies": 67
+      },
+      {
+        "line": "comauto",
+        "reason": "zero or negative net premium",
+        "companies": 66
+      },
+      {
+        "line": "ppauto",
+        "reason": "zero or negative net premium",
+        "companies": 54
+      },
+      {
+        "line": "prodliab",
+        "reason": "zero or negative net premium",
+        "companies": 36
+      },
+      {
+        "line": "othliab",
+        "reason": "no paid loss at lag 10",
+        "companies": 29
+      },
+      {
+        "line": "medmal",
+        "reason": "zero or negative net premium",
+        "companies": 20
+      },
+      {
+        "line": "othliab",
+        "reason": "negative paid or zero incurred in known triangle",
+        "companies": 13
+      },
+      {
+        "line": "prodliab",
+        "reason": "no paid loss at lag 10",
+        "companies": 13
+      },
+      {
+        "line": "wkcomp",
+        "reason": "no paid loss at lag 10",
+        "companies": 5
+      },
+      {
+        "line": "prodliab",
+        "reason": "negative paid or zero incurred in known triangle",
+        "companies": 5
+      },
+      {
+        "line": "comauto",
+        "reason": "no paid loss at lag 10",
+        "companies": 5
+      },
+      {
+        "line": "othliab",
+        "reason": "no realized reserve",
+        "companies": 2
+      },
+      {
+        "line": "ppauto",
+        "reason": "no realized reserve",
+        "companies": 1
+      },
+      {
+        "line": "comauto",
+        "reason": "no realized reserve",
+        "companies": 1
+      },
+      {
+        "line": "ppauto",
+        "reason": "negative paid or zero incurred in known triangle",
+        "companies": 1
+      },
+      {
+        "line": "wkcomp",
+        "reason": "negative paid or zero incurred in known triangle",
+        "companies": 1
+      },
+      {
+        "line": "medmal",
+        "reason": "negative paid or zero incurred in known triangle",
+        "companies": 1
+      },
+      {
+        "line": "wkcomp",
+        "reason": "no realized reserve",
+        "companies": 1
+      },
+      {
+        "line": "ppauto",
+        "reason": "no paid loss at lag 10",
+        "companies": 1
+      }
+    ],
+    "net_earned_premium_1988_1997_musd": 199572.6,
+    "outcome_basis": {
+      "Company booked reserve": "booked",
+      "Chain-ladder, paid": "paid",
+      "Chain-ladder, reported incurred": "reported",
+      "Cape Cod, paid": "paid",
+      "Pooled LightGBM, paid": "paid"
+    }
+  },
+  "primary_kpis": {
+    "incurred_cl_median_abs_error_pct": 21.64,
+    "paid_cl_median_abs_error_pct": 26.65,
+    "lgbm_median_abs_error_pct": 27.18,
+    "booked_aggregate_redundancy_pct": 8.7,
+    "incurred_cl_aggregate_error_pct": 1.23,
+    "paid_cl_aggregate_error_pct": 13.14,
+    "mack_90_coverage_pct": 66.76,
+    "odp_90_coverage_pct": 71.39,
+    "odp_below_5th_percentile_pct": 20.32
+  },
+  "accuracy": [
+    {
+      "line": "ppauto",
+      "method": "Company booked reserve",
+      "triangles": 89,
+      "median_error_pct": 11.76,
+      "median_abs_error_pct": 19.58,
+      "within_tolerance_pct": 30.34,
+      "aggregate_error_pct": 5.55
+    },
+    {
+      "line": "ppauto",
+      "method": "Chain-ladder, paid",
+      "triangles": 89,
+      "median_error_pct": 15.32,
+      "median_abs_error_pct": 20.76,
+      "within_tolerance_pct": 25.84,
+      "aggregate_error_pct": 10.93
+    },
+    {
+      "line": "ppauto",
+      "method": "Chain-ladder, reported incurred",
+      "triangles": 89,
+      "median_error_pct": -0.62,
+      "median_abs_error_pct": 11.63,
+      "within_tolerance_pct": 40.45,
+      "aggregate_error_pct": 1.55
+    },
+    {
+      "line": "ppauto",
+      "method": "Cape Cod, paid",
+      "triangles": 89,
+      "median_error_pct": 21.21,
+      "median_abs_error_pct": 23.83,
+      "within_tolerance_pct": 25.84,
+      "aggregate_error_pct": 17.79
+    },
+    {
+      "line": "ppauto",
+      "method": "Pooled LightGBM, paid",
+      "triangles": 89,
+      "median_error_pct": 19.8,
+      "median_abs_error_pct": 22.38,
+      "within_tolerance_pct": 24.72,
+      "aggregate_error_pct": 8.85
+    },
+    {
+      "line": "comauto",
+      "method": "Company booked reserve",
+      "triangles": 86,
+      "median_error_pct": 3.42,
+      "median_abs_error_pct": 21.6,
+      "within_tolerance_pct": 29.07,
+      "aggregate_error_pct": -0.95
+    },
+    {
+      "line": "comauto",
+      "method": "Chain-ladder, paid",
+      "triangles": 86,
+      "median_error_pct": 10.05,
+      "median_abs_error_pct": 24.86,
+      "within_tolerance_pct": 17.44,
+      "aggregate_error_pct": 8.03
+    },
+    {
+      "line": "comauto",
+      "method": "Chain-ladder, reported incurred",
+      "triangles": 86,
+      "median_error_pct": -5.86,
+      "median_abs_error_pct": 20.67,
+      "within_tolerance_pct": 26.74,
+      "aggregate_error_pct": -12.49
+    },
+    {
+      "line": "comauto",
+      "method": "Cape Cod, paid",
+      "triangles": 86,
+      "median_error_pct": 8.3,
+      "median_abs_error_pct": 25.68,
+      "within_tolerance_pct": 22.09,
+      "aggregate_error_pct": 2.49
+    },
+    {
+      "line": "comauto",
+      "method": "Pooled LightGBM, paid",
+      "triangles": 86,
+      "median_error_pct": 2.95,
+      "median_abs_error_pct": 24.38,
+      "within_tolerance_pct": 23.26,
+      "aggregate_error_pct": -7.29
+    },
+    {
+      "line": "wkcomp",
+      "method": "Company booked reserve",
+      "triangles": 58,
+      "median_error_pct": 26.63,
+      "median_abs_error_pct": 27.37,
+      "within_tolerance_pct": 22.41,
+      "aggregate_error_pct": 15.37
+    },
+    {
+      "line": "wkcomp",
+      "method": "Chain-ladder, paid",
+      "triangles": 58,
+      "median_error_pct": 9.71,
+      "median_abs_error_pct": 24.72,
+      "within_tolerance_pct": 25.86,
+      "aggregate_error_pct": 7.23
+    },
+    {
+      "line": "wkcomp",
+      "method": "Chain-ladder, reported incurred",
+      "triangles": 58,
+      "median_error_pct": -0.6,
+      "median_abs_error_pct": 18.78,
+      "within_tolerance_pct": 24.14,
+      "aggregate_error_pct": -4.9
+    },
+    {
+      "line": "wkcomp",
+      "method": "Cape Cod, paid",
+      "triangles": 58,
+      "median_error_pct": 24.66,
+      "median_abs_error_pct": 32.54,
+      "within_tolerance_pct": 15.52,
+      "aggregate_error_pct": 17.33
+    },
+    {
+      "line": "wkcomp",
+      "method": "Pooled LightGBM, paid",
+      "triangles": 58,
+      "median_error_pct": 22.88,
+      "median_abs_error_pct": 25.81,
+      "within_tolerance_pct": 17.24,
+      "aggregate_error_pct": 13.52
+    },
+    {
+      "line": "othliab",
+      "method": "Company booked reserve",
+      "triangles": 112,
+      "median_error_pct": 39.71,
+      "median_abs_error_pct": 45.48,
+      "within_tolerance_pct": 10.71,
+      "aggregate_error_pct": 16.7
+    },
+    {
+      "line": "othliab",
+      "method": "Chain-ladder, paid",
+      "triangles": 112,
+      "median_error_pct": 7.66,
+      "median_abs_error_pct": 39.54,
+      "within_tolerance_pct": 14.29,
+      "aggregate_error_pct": 39.32
+    },
+    {
+      "line": "othliab",
+      "method": "Chain-ladder, reported incurred",
+      "triangles": 112,
+      "median_error_pct": -10.29,
+      "median_abs_error_pct": 35.24,
+      "within_tolerance_pct": 9.82,
+      "aggregate_error_pct": 10.42
+    },
+    {
+      "line": "othliab",
+      "method": "Cape Cod, paid",
+      "triangles": 112,
+      "median_error_pct": 7.89,
+      "median_abs_error_pct": 33.0,
+      "within_tolerance_pct": 19.64,
+      "aggregate_error_pct": 18.91
+    },
+    {
+      "line": "othliab",
+      "method": "Pooled LightGBM, paid",
+      "triangles": 112,
+      "median_error_pct": 25.74,
+      "median_abs_error_pct": 39.23,
+      "within_tolerance_pct": 16.07,
+      "aggregate_error_pct": 0.94
+    },
+    {
+      "line": "medmal",
+      "method": "Company booked reserve",
+      "triangles": 13,
+      "median_error_pct": 39.55,
+      "median_abs_error_pct": 39.55,
+      "within_tolerance_pct": 15.38,
+      "aggregate_error_pct": 44.0
+    },
+    {
+      "line": "medmal",
+      "method": "Chain-ladder, paid",
+      "triangles": 13,
+      "median_error_pct": -5.26,
+      "median_abs_error_pct": 40.65,
+      "within_tolerance_pct": 23.08,
+      "aggregate_error_pct": 30.8
+    },
+    {
+      "line": "medmal",
+      "method": "Chain-ladder, reported incurred",
+      "triangles": 13,
+      "median_error_pct": 8.29,
+      "median_abs_error_pct": 33.5,
+      "within_tolerance_pct": 23.08,
+      "aggregate_error_pct": 14.79
+    },
+    {
+      "line": "medmal",
+      "method": "Cape Cod, paid",
+      "triangles": 13,
+      "median_error_pct": -13.1,
+      "median_abs_error_pct": 18.67,
+      "within_tolerance_pct": 15.38,
+      "aggregate_error_pct": -5.3
+    },
+    {
+      "line": "medmal",
+      "method": "Pooled LightGBM, paid",
+      "triangles": 13,
+      "median_error_pct": -23.5,
+      "median_abs_error_pct": 24.68,
+      "within_tolerance_pct": 15.38,
+      "aggregate_error_pct": -12.08
+    },
+    {
+      "line": "prodliab",
+      "method": "Company booked reserve",
+      "triangles": 16,
+      "median_error_pct": -20.4,
+      "median_abs_error_pct": 34.96,
+      "within_tolerance_pct": 12.5,
+      "aggregate_error_pct": -11.17
+    },
+    {
+      "line": "prodliab",
+      "method": "Chain-ladder, paid",
+      "triangles": 16,
+      "median_error_pct": -2.14,
+      "median_abs_error_pct": 24.52,
+      "within_tolerance_pct": 18.75,
+      "aggregate_error_pct": 10.98
+    },
+    {
+      "line": "prodliab",
+      "method": "Chain-ladder, reported incurred",
+      "triangles": 16,
+      "median_error_pct": -5.83,
+      "median_abs_error_pct": 28.13,
+      "within_tolerance_pct": 25.0,
+      "aggregate_error_pct": 7.04
+    },
+    {
+      "line": "prodliab",
+      "method": "Cape Cod, paid",
+      "triangles": 16,
+      "median_error_pct": -12.71,
+      "median_abs_error_pct": 33.84,
+      "within_tolerance_pct": 18.75,
+      "aggregate_error_pct": -21.58
+    },
+    {
+      "line": "prodliab",
+      "method": "Pooled LightGBM, paid",
+      "triangles": 16,
+      "median_error_pct": -12.32,
+      "median_abs_error_pct": 40.93,
+      "within_tolerance_pct": 6.25,
+      "aggregate_error_pct": -17.47
+    },
+    {
+      "line": "All lines",
+      "method": "Company booked reserve",
+      "triangles": 374,
+      "median_error_pct": 19.61,
+      "median_abs_error_pct": 26.84,
+      "within_tolerance_pct": 21.66,
+      "aggregate_error_pct": 8.7
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, paid",
+      "triangles": 374,
+      "median_error_pct": 10.33,
+      "median_abs_error_pct": 26.65,
+      "within_tolerance_pct": 20.05,
+      "aggregate_error_pct": 13.14
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, reported incurred",
+      "triangles": 374,
+      "median_error_pct": -3.31,
+      "median_abs_error_pct": 21.64,
+      "within_tolerance_pct": 24.33,
+      "aggregate_error_pct": 1.23
+    },
+    {
+      "line": "All lines",
+      "method": "Cape Cod, paid",
+      "triangles": 374,
+      "median_error_pct": 12.86,
+      "median_abs_error_pct": 26.89,
+      "within_tolerance_pct": 20.86,
+      "aggregate_error_pct": 14.77
+    },
+    {
+      "line": "All lines",
+      "method": "Pooled LightGBM, paid",
+      "triangles": 374,
+      "median_error_pct": 16.85,
+      "median_abs_error_pct": 27.18,
+      "within_tolerance_pct": 19.52,
+      "aggregate_error_pct": 6.09
+    }
+  ],
+  "interval_calibration": [
+    {
+      "line": "ppauto",
+      "method": "Mack, paid",
+      "triangles": 89,
+      "coverage_pct": 62.92,
+      "below_low_pct": 34.83,
+      "above_high_pct": 2.25,
+      "median_percentile": 0.145,
+      "ks_p_value": 5.943980900189876e-12,
+      "nominal_tail_pct": 4.999999999999999
+    },
+    {
+      "line": "ppauto",
+      "method": "ODP bootstrap, paid",
+      "triangles": 89,
+      "coverage_pct": 61.8,
+      "below_low_pct": 33.71,
+      "above_high_pct": 4.49,
+      "median_percentile": 0.145,
+      "ks_p_value": 1.9644846562375722e-13,
+      "nominal_tail_pct": 4.999999999999999
+    },
+    {
+      "line": "comauto",
+      "method": "Mack, paid",
+      "triangles": 86,
+      "coverage_pct": 75.58,
+      "below_low_pct": 16.28,
+      "above_high_pct": 8.14,
+      "median_percentile": 0.432,
+      "ks_p_value": 0.005185530168363761,
+      "nominal_tail_pct": 4.999999999999999
+    },
+    {
+      "line": "comauto",
+      "method": "ODP bootstrap, paid",
+      "triangles": 86,
+      "coverage_pct": 80.23,
+      "below_low_pct": 12.79,
+      "above_high_pct": 6.98,
+      "median_percentile": 0.366,
+      "ks_p_value": 0.006946144600816551,
+      "nominal_tail_pct": 4.999999999999999
+    },
+    {
+      "line": "wkcomp",
+      "method": "Mack, paid",
+      "triangles": 58,
+      "coverage_pct": 50.0,
+      "below_low_pct": 34.48,
+      "above_high_pct": 15.52,
+      "median_percentile": 0.224,
+      "ks_p_value": 1.2353611015774364e-05,
+      "nominal_tail_pct": 4.999999999999999
+    },
+    {
+      "line": "wkcomp",
+      "method": "ODP bootstrap, paid",
+      "triangles": 58,
+      "coverage_pct": 55.17,
+      "below_low_pct": 31.03,
+      "above_high_pct": 13.79,
+      "median_percentile": 0.233,
+      "ks_p_value": 7.059647974352685e-05,
+      "nominal_tail_pct": 4.999999999999999
+    },
+    {
+      "line": "othliab",
+      "method": "Mack, paid",
+      "triangles": 111,
+      "coverage_pct": 72.07,
+      "below_low_pct": 12.61,
+      "above_high_pct": 15.32,
+      "median_percentile": 0.537,
+      "ks_p_value": 0.06687785311893735,
+      "nominal_tail_pct": 4.999999999999999
+    },
+    {
+      "line": "othliab",
+      "method": "ODP bootstrap, paid",
+      "triangles": 112,
+      "coverage_pct": 80.36,
+      "below_low_pct": 10.71,
+      "above_high_pct": 8.93,
+      "median_percentile": 0.468,
+      "ks_p_value": 0.3929816868696583,
+      "nominal_tail_pct": 4.999999999999999
+    },
+    {
+      "line": "medmal",
+      "method": "Mack, paid",
+      "triangles": 13,
+      "coverage_pct": 61.54,
+      "below_low_pct": 30.77,
+      "above_high_pct": 7.69,
+      "median_percentile": 0.644,
+      "ks_p_value": 0.24202927283810272,
+      "nominal_tail_pct": 4.999999999999999
+    },
+    {
+      "line": "medmal",
+      "method": "ODP bootstrap, paid",
+      "triangles": 13,
+      "coverage_pct": 69.23,
+      "below_low_pct": 23.08,
+      "above_high_pct": 7.69,
+      "median_percentile": 0.561,
+      "ks_p_value": 0.6268030547594196,
+      "nominal_tail_pct": 4.999999999999999
+    },
+    {
+      "line": "prodliab",
+      "method": "Mack, paid",
+      "triangles": 16,
+      "coverage_pct": 68.75,
+      "below_low_pct": 12.5,
+      "above_high_pct": 18.75,
+      "median_percentile": 0.594,
+      "ks_p_value": 0.18123257385786395,
+      "nominal_tail_pct": 4.999999999999999
+    },
+    {
+      "line": "prodliab",
+      "method": "ODP bootstrap, paid",
+      "triangles": 16,
+      "coverage_pct": 75.0,
+      "below_low_pct": 12.5,
+      "above_high_pct": 12.5,
+      "median_percentile": 0.556,
+      "ks_p_value": 0.631766743036957,
+      "nominal_tail_pct": 4.999999999999999
+    },
+    {
+      "line": "All lines",
+      "method": "Mack, paid",
+      "triangles": 373,
+      "coverage_pct": 66.76,
+      "below_low_pct": 22.79,
+      "above_high_pct": 10.46,
+      "median_percentile": 0.414,
+      "ks_p_value": 1.4951446053576008e-12,
+      "nominal_tail_pct": 4.999999999999999
+    },
+    {
+      "line": "All lines",
+      "method": "ODP bootstrap, paid",
+      "triangles": 374,
+      "coverage_pct": 71.39,
+      "below_low_pct": 20.32,
+      "above_high_pct": 8.29,
+      "median_percentile": 0.356,
+      "ks_p_value": 1.871814648092691e-12,
+      "nominal_tail_pct": 4.999999999999999
+    }
+  ],
+  "paired_vs_paid_chain_ladder": [
+    {
+      "method": "Company booked reserve",
+      "reference": "Chain-ladder, paid",
+      "median_abs_error_gap_pp": 0.97,
+      "method_closer_pct": 47.86,
+      "wilcoxon_p_value": 0.679447568283791
+    },
+    {
+      "method": "Chain-ladder, reported incurred",
+      "reference": "Chain-ladder, paid",
+      "median_abs_error_gap_pp": -4.81,
+      "method_closer_pct": 57.75,
+      "wilcoxon_p_value": 2.074797051450998e-05
+    },
+    {
+      "method": "Cape Cod, paid",
+      "reference": "Chain-ladder, paid",
+      "median_abs_error_gap_pp": 0.58,
+      "method_closer_pct": 48.93,
+      "wilcoxon_p_value": 0.8948557212367436
+    },
+    {
+      "method": "Pooled LightGBM, paid",
+      "reference": "Chain-ladder, paid",
+      "median_abs_error_gap_pp": 0.27,
+      "method_closer_pct": 49.73,
+      "wilcoxon_p_value": 0.8164904894969383
+    }
+  ],
+  "closest_method_share": [
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, reported incurred",
+      "closest_pct": 26.74
+    },
+    {
+      "line": "All lines",
+      "method": "Pooled LightGBM, paid",
+      "closest_pct": 21.39
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, paid",
+      "closest_pct": 18.18
+    },
+    {
+      "line": "All lines",
+      "method": "Cape Cod, paid",
+      "closest_pct": 17.11
+    },
+    {
+      "line": "All lines",
+      "method": "Company booked reserve",
+      "closest_pct": 16.58
+    },
+    {
+      "line": "comauto",
+      "method": "Chain-ladder, reported incurred",
+      "closest_pct": 27.91
+    },
+    {
+      "line": "comauto",
+      "method": "Pooled LightGBM, paid",
+      "closest_pct": 22.09
+    },
+    {
+      "line": "comauto",
+      "method": "Company booked reserve",
+      "closest_pct": 18.6
+    },
+    {
+      "line": "comauto",
+      "method": "Chain-ladder, paid",
+      "closest_pct": 16.28
+    },
+    {
+      "line": "comauto",
+      "method": "Cape Cod, paid",
+      "closest_pct": 15.12
+    },
+    {
+      "line": "medmal",
+      "method": "Chain-ladder, paid",
+      "closest_pct": 30.77
+    },
+    {
+      "line": "medmal",
+      "method": "Pooled LightGBM, paid",
+      "closest_pct": 23.08
+    },
+    {
+      "line": "medmal",
+      "method": "Cape Cod, paid",
+      "closest_pct": 15.38
+    },
+    {
+      "line": "medmal",
+      "method": "Chain-ladder, reported incurred",
+      "closest_pct": 15.38
+    },
+    {
+      "line": "medmal",
+      "method": "Company booked reserve",
+      "closest_pct": 15.38
+    },
+    {
+      "line": "othliab",
+      "method": "Pooled LightGBM, paid",
+      "closest_pct": 27.68
+    },
+    {
+      "line": "othliab",
+      "method": "Cape Cod, paid",
+      "closest_pct": 24.11
+    },
+    {
+      "line": "othliab",
+      "method": "Chain-ladder, reported incurred",
+      "closest_pct": 20.54
+    },
+    {
+      "line": "othliab",
+      "method": "Chain-ladder, paid",
+      "closest_pct": 16.96
+    },
+    {
+      "line": "othliab",
+      "method": "Company booked reserve",
+      "closest_pct": 10.71
+    },
+    {
+      "line": "ppauto",
+      "method": "Chain-ladder, reported incurred",
+      "closest_pct": 29.21
+    },
+    {
+      "line": "ppauto",
+      "method": "Company booked reserve",
+      "closest_pct": 23.6
+    },
+    {
+      "line": "ppauto",
+      "method": "Chain-ladder, paid",
+      "closest_pct": 16.85
+    },
+    {
+      "line": "ppauto",
+      "method": "Pooled LightGBM, paid",
+      "closest_pct": 15.73
+    },
+    {
+      "line": "ppauto",
+      "method": "Cape Cod, paid",
+      "closest_pct": 14.61
+    },
+    {
+      "line": "prodliab",
+      "method": "Chain-ladder, reported incurred",
+      "closest_pct": 31.25
+    },
+    {
+      "line": "prodliab",
+      "method": "Chain-ladder, paid",
+      "closest_pct": 25.0
+    },
+    {
+      "line": "prodliab",
+      "method": "Cape Cod, paid",
+      "closest_pct": 18.75
+    },
+    {
+      "line": "prodliab",
+      "method": "Company booked reserve",
+      "closest_pct": 12.5
+    },
+    {
+      "line": "prodliab",
+      "method": "Pooled LightGBM, paid",
+      "closest_pct": 12.5
+    },
+    {
+      "line": "wkcomp",
+      "method": "Chain-ladder, reported incurred",
+      "closest_pct": 34.48
+    },
+    {
+      "line": "wkcomp",
+      "method": "Chain-ladder, paid",
+      "closest_pct": 20.69
+    },
+    {
+      "line": "wkcomp",
+      "method": "Pooled LightGBM, paid",
+      "closest_pct": 18.97
+    },
+    {
+      "line": "wkcomp",
+      "method": "Company booked reserve",
+      "closest_pct": 15.52
+    },
+    {
+      "line": "wkcomp",
+      "method": "Cape Cod, paid",
+      "closest_pct": 10.34
+    }
+  ],
+  "accident_year_errors": [
+    {
+      "line": "All lines",
+      "method": "Cape Cod, paid",
+      "accident_year": 1989,
+      "estimate": 37529.659375139825,
+      "actual": 31426.0,
+      "aggregate_error_pct": 19.42
+    },
+    {
+      "line": "All lines",
+      "method": "Cape Cod, paid",
+      "accident_year": 1990,
+      "estimate": 111745.08061971032,
+      "actual": 110382.0,
+      "aggregate_error_pct": 1.23
+    },
+    {
+      "line": "All lines",
+      "method": "Cape Cod, paid",
+      "accident_year": 1991,
+      "estimate": 235584.43468356374,
+      "actual": 228854.0,
+      "aggregate_error_pct": 2.94
+    },
+    {
+      "line": "All lines",
+      "method": "Cape Cod, paid",
+      "accident_year": 1992,
+      "estimate": 468787.5935637234,
+      "actual": 439866.0,
+      "aggregate_error_pct": 6.58
+    },
+    {
+      "line": "All lines",
+      "method": "Cape Cod, paid",
+      "accident_year": 1993,
+      "estimate": 919021.3013130182,
+      "actual": 843173.0,
+      "aggregate_error_pct": 9.0
+    },
+    {
+      "line": "All lines",
+      "method": "Cape Cod, paid",
+      "accident_year": 1994,
+      "estimate": 1807112.4831357517,
+      "actual": 1631050.0,
+      "aggregate_error_pct": 10.79
+    },
+    {
+      "line": "All lines",
+      "method": "Cape Cod, paid",
+      "accident_year": 1995,
+      "estimate": 3487580.8727995954,
+      "actual": 3061266.0,
+      "aggregate_error_pct": 13.93
+    },
+    {
+      "line": "All lines",
+      "method": "Cape Cod, paid",
+      "accident_year": 1996,
+      "estimate": 6331151.151070933,
+      "actual": 5537891.0,
+      "aggregate_error_pct": 14.32
+    },
+    {
+      "line": "All lines",
+      "method": "Cape Cod, paid",
+      "accident_year": 1997,
+      "estimate": 12096421.578062924,
+      "actual": 10330589.0,
+      "aggregate_error_pct": 17.09
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, paid",
+      "accident_year": 1989,
+      "estimate": 46341.59270728024,
+      "actual": 31426.0,
+      "aggregate_error_pct": 47.46
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, paid",
+      "accident_year": 1990,
+      "estimate": 121176.2715484023,
+      "actual": 110382.0,
+      "aggregate_error_pct": 9.78
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, paid",
+      "accident_year": 1991,
+      "estimate": 243577.35945200725,
+      "actual": 228854.0,
+      "aggregate_error_pct": 6.43
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, paid",
+      "accident_year": 1992,
+      "estimate": 458471.0804103933,
+      "actual": 439866.0,
+      "aggregate_error_pct": 4.23
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, paid",
+      "accident_year": 1993,
+      "estimate": 913944.902943395,
+      "actual": 843173.0,
+      "aggregate_error_pct": 8.39
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, paid",
+      "accident_year": 1994,
+      "estimate": 1818030.2754734124,
+      "actual": 1631050.0,
+      "aggregate_error_pct": 11.46
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, paid",
+      "accident_year": 1995,
+      "estimate": 3390718.425399048,
+      "actual": 3061266.0,
+      "aggregate_error_pct": 10.76
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, paid",
+      "accident_year": 1996,
+      "estimate": 6025425.390254997,
+      "actual": 5537891.0,
+      "aggregate_error_pct": 8.8
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, paid",
+      "accident_year": 1997,
+      "estimate": 12116129.444468334,
+      "actual": 10330589.0,
+      "aggregate_error_pct": 17.28
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, reported incurred",
+      "accident_year": 1989,
+      "estimate": 148390.81526047658,
+      "actual": 150665.0,
+      "aggregate_error_pct": -1.51
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, reported incurred",
+      "accident_year": 1990,
+      "estimate": 221629.2295224437,
+      "actual": 236469.0,
+      "aggregate_error_pct": -6.28
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, reported incurred",
+      "accident_year": 1991,
+      "estimate": 339758.2246503891,
+      "actual": 362422.0,
+      "aggregate_error_pct": -6.25
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, reported incurred",
+      "accident_year": 1992,
+      "estimate": 547146.4679151102,
+      "actual": 566020.0,
+      "aggregate_error_pct": -3.33
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, reported incurred",
+      "accident_year": 1993,
+      "estimate": 912688.7494850069,
+      "actual": 974382.0,
+      "aggregate_error_pct": -6.33
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, reported incurred",
+      "accident_year": 1994,
+      "estimate": 1723762.694481466,
+      "actual": 1770500.0,
+      "aggregate_error_pct": -2.64
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, reported incurred",
+      "accident_year": 1995,
+      "estimate": 3120435.0242065145,
+      "actual": 3206474.0,
+      "aggregate_error_pct": -2.68
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, reported incurred",
+      "accident_year": 1996,
+      "estimate": 5460964.858173098,
+      "actual": 5666077.0,
+      "aggregate_error_pct": -3.62
+    },
+    {
+      "line": "All lines",
+      "method": "Chain-ladder, reported incurred",
+      "accident_year": 1997,
+      "estimate": 11216794.101800082,
+      "actual": 10469542.0,
+      "aggregate_error_pct": 7.14
+    },
+    {
+      "line": "All lines",
+      "method": "Company booked reserve",
+      "accident_year": 1989,
+      "estimate": 239680.0,
+      "actual": 224253.0,
+      "aggregate_error_pct": 6.88
+    },
+    {
+      "line": "All lines",
+      "method": "Company booked reserve",
+      "accident_year": 1990,
+      "estimate": 347939.0,
+      "actual": 314135.0,
+      "aggregate_error_pct": 10.76
+    },
+    {
+      "line": "All lines",
+      "method": "Company booked reserve",
+      "accident_year": 1991,
+      "estimate": 477784.0,
+      "actual": 443623.0,
+      "aggregate_error_pct": 7.7
+    },
+    {
+      "line": "All lines",
+      "method": "Company booked reserve",
+      "accident_year": 1992,
+      "estimate": 748321.0,
+      "actual": 644617.0,
+      "aggregate_error_pct": 16.09
+    },
+    {
+      "line": "All lines",
+      "method": "Company booked reserve",
+      "accident_year": 1993,
+      "estimate": 1203503.0,
+      "actual": 1052459.0,
+      "aggregate_error_pct": 14.35
+    },
+    {
+      "line": "All lines",
+      "method": "Company booked reserve",
+      "accident_year": 1994,
+      "estimate": 2112743.0,
+      "actual": 1841546.0,
+      "aggregate_error_pct": 14.73
+    },
+    {
+      "line": "All lines",
+      "method": "Company booked reserve",
+      "accident_year": 1995,
+      "estimate": 3726349.0,
+      "actual": 3293046.0,
+      "aggregate_error_pct": 13.16
+    },
+    {
+      "line": "All lines",
+      "method": "Company booked reserve",
+      "accident_year": 1996,
+      "estimate": 6177886.0,
+      "actual": 5755943.0,
+      "aggregate_error_pct": 7.33
+    },
+    {
+      "line": "All lines",
+      "method": "Company booked reserve",
+      "accident_year": 1997,
+      "estimate": 11242895.0,
+      "actual": 10589616.0,
+      "aggregate_error_pct": 6.17
+    },
+    {
+      "line": "All lines",
+      "method": "Pooled LightGBM, paid",
+      "accident_year": 1989,
+      "estimate": 115290.6977694372,
+      "actual": 31426.0,
+      "aggregate_error_pct": 266.86
+    },
+    {
+      "line": "All lines",
+      "method": "Pooled LightGBM, paid",
+      "accident_year": 1990,
+      "estimate": 237214.8949080342,
+      "actual": 110382.0,
+      "aggregate_error_pct": 114.9
+    },
+    {
+      "line": "All lines",
+      "method": "Pooled LightGBM, paid",
+      "accident_year": 1991,
+      "estimate": 346940.4737351036,
+      "actual": 228854.0,
+      "aggregate_error_pct": 51.6
+    },
+    {
+      "line": "All lines",
+      "method": "Pooled LightGBM, paid",
+      "accident_year": 1992,
+      "estimate": 553073.770859888,
+      "actual": 439866.0,
+      "aggregate_error_pct": 25.74
+    },
+    {
+      "line": "All lines",
+      "method": "Pooled LightGBM, paid",
+      "accident_year": 1993,
+      "estimate": 900014.0420477585,
+      "actual": 843173.0,
+      "aggregate_error_pct": 6.74
+    },
+    {
+      "line": "All lines",
+      "method": "Pooled LightGBM, paid",
+      "accident_year": 1994,
+      "estimate": 1637877.7649107168,
+      "actual": 1631050.0,
+      "aggregate_error_pct": 0.42
+    },
+    {
+      "line": "All lines",
+      "method": "Pooled LightGBM, paid",
+      "accident_year": 1995,
+      "estimate": 2825529.8635099228,
+      "actual": 3061266.0,
+      "aggregate_error_pct": -7.7
+    },
+    {
+      "line": "All lines",
+      "method": "Pooled LightGBM, paid",
+      "accident_year": 1996,
+      "estimate": 5230964.469499247,
+      "actual": 5537891.0,
+      "aggregate_error_pct": -5.54
+    },
+    {
+      "line": "All lines",
+      "method": "Pooled LightGBM, paid",
+      "accident_year": 1997,
+      "estimate": 11720532.13626809,
+      "actual": 10330589.0,
+      "aggregate_error_pct": 13.45
+    }
+  ],
+  "lightgbm_feature_gain_pct": {
+    "case_to_paid": 26.32,
+    "log_premium": 22.5,
+    "booked_ratio": 14.97,
+    "horizon": 10.95,
+    "lag": 9.4,
+    "reported_ratio": 9.21,
+    "paid_ratio": 6.64
+  },
+  "hyperparameters": {
+    "bootstrap_sims": 1000,
+    "interval_level": 0.9,
+    "lgbm_rounds": 300,
+    "lgbm_learning_rate": 0.03,
+    "lgbm_num_leaves": 15,
+    "lgbm_min_child_samples": 30,
+    "tolerance_pct": 10.0,
+    "seed": 42
+  },
+  "figures": [
+    "lrscp_error_by_line.png",
+    "lrscp_interval_calibration.png",
+    "lrscp_accident_year_paths.png"
+  ]
+}
